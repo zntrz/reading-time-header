@@ -28,8 +28,8 @@ There is nothing to run. Once the plugin is added, the skill applies automatical
 
 ## What it runs and what it accesses
 
-- The skill includes one Python script, `skills/reading-time-header/scripts/count_words.py`, which Claude runs to count the words in the document it is writing.
-- The script reads only the document text passed to it, uses only the Python standard library, and makes no network calls.
+- The plugin contains only instructions (Markdown) and an icon. It ships no executable files.
+- `SKILL.md` includes a short Python snippet that Claude saves and runs in its own sandbox to count the words in the document it is writing. The snippet reads only that document's text, uses only the Python standard library, and makes no network calls.
 - The plugin sends no data anywhere, stores nothing, and uses no connectors or credentials.
 
 ## License
