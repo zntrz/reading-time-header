@@ -1,0 +1,11 @@
+{
+  "name": "reading-time-header",
+  "displayName": "Reading Time Header",
+  "version": "1.0.0",
+  "description": "Adds an honest reading-time and word-count line to the top of every document Claude writes, keeps it current on each revision, and nudges writers when a document runs long.",
+  "author": {
+    "name": "Ozan Terzi"
+  },
+  "license": "MIT",
+  "keywords": ["reading time", "word count", "documents", "writing", "productivity"]
+}
