@@ -17,13 +17,31 @@ Skip: slides, spreadsheets, dashboards, code files, chat replies, and drafts the
 
 ## How to count
 
-Count the final text you are about to publish, not an earlier draft. Run the bundled script from this skill's folder, passing the document file or piping its text in:
+Count the final text you are about to publish, not an earlier draft. Save this script to a file once per session (for example `count_words.py` in your working directory), then run it on the document file or pipe its text in:
 
-```bash
-python3 scripts/count_words.py path/to/document.md
+```python
+import html, math, re, sys
+# Usage: python3 count_words.py [file] [--wpm N]   (reads stdin if no file)
+args = sys.argv[1:]
+WPM = 200
+if "--wpm" in args:
+    i = args.index("--wpm"); WPM = max(1, int(args[i + 1])); del args[i:i + 2]
+text = open(args[0], encoding="utf-8").read() if args else sys.stdin.read()
+text = re.sub(r"<!-- reading-time:start -->.*?<!-- reading-time:end -->", " ", text, flags=re.S)
+text = re.sub(r"^[>\s*_]*⏱[^\n]*\n?", "", text, flags=re.M)
+text = re.sub(r"\A---\n.*?\n---\n", " ", text, flags=re.S)
+text = re.sub(r"```.*?```", " ", text, flags=re.S)
+text = re.sub(r"<(script|style)\b.*?</\1>", " ", text, flags=re.S | re.I)
+text = re.sub(r"<[^>]+>", " ", text)
+text = re.sub(r"\]\([^)]*\)", "]", text)
+text = re.sub(r"https?://\S+", " ", text)
+text = html.unescape(text)
+words = re.findall(r"[^\W_]+(?:['’.,\-][^\W_]+)*", text)
+n = len(words)
+print(f"words={n} minutes={max(1, math.ceil(n / WPM))}")
 ```
 
-It prints `words=<n> minutes=<m>`. If the user or their organization has stated a different reading speed, pass it with `--wpm <number>`.
+It prints `words=<n> minutes=<m>`. If the user or their organization has stated a different reading speed, add `--wpm <number>`.
 
 Rules the script follows (apply them by hand if you cannot run code):
 - Exclude the existing header, YAML frontmatter, code blocks, HTML tags, scripts and styles, and raw URLs.
